@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Adventure — Misi Deret Aritmetika</title>
+<style>
+:root{--navy:#183b63;--blue:#3677bd;--sky:#eaf4ff;--yellow:#ffd66b;--green:#23845d;--ink:#20334b;--muted:#65778d;--line:#dce7f2;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:#f3f7fc;color:var(--ink);font-family:system-ui,Arial,sans-serif;line-height:1.55}
+header{background:linear-gradient(130deg,#173b63,#3677bd);color:#fff;padding:28px 18px 42px}
+.wrap{max-width:960px;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:900;letter-spacing:.5px}.pill{background:#ffffff22;border:1px solid #ffffff55;padding:7px 12px;border-radius:99px;font-size:13px}
+h1{font-size:clamp(29px,6vw,48px);line-height:1.1;margin:22px 0 8px}.hero p{max-width:620px;color:#e5f1ff;margin:0}
+main{max-width:960px;margin:-20px auto 40px;padding:0 14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:19px;padding:21px;margin:15px 0;box-shadow:0 8px 24px #1b42660c}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{background:#f5f9ff;border:1px solid var(--line);padding:12px;border-radius:13px;text-align:center}.stat strong{display:block;font-size:23px;color:var(--blue)}.stat span{font-size:12px;color:var(--muted)}
+h2{margin:0 0 12px;font-size:22px}h3{margin:14px 0 6px;font-size:17px}.muted{color:var(--muted);font-size:14px}
+.progress{height:10px;background:#e7eef7;border-radius:20px;overflow:hidden;margin:9px 0}.progress div{height:100%;width:0;background:linear-gradient(90deg,#53b68b,#3677bd);transition:width .25s}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:12px}
+.level{border:1px solid var(--line);background:#f9fbfe;border-radius:15px;padding:15px}.level .emoji{font-size:26px}.level h3{margin:5px 0}.level p{font-size:13px;color:var(--muted);min-height:38px}.level button{width:100%}
+button{border:0;border-radius:10px;padding:11px 15px;background:var(--blue);color:white;font-weight:800;cursor:pointer;font-size:14px}
+button:hover{filter:brightness(.96)}button:disabled{opacity:.45;cursor:not-allowed}.alt{background:#eaf2fb;color:#285783}.gold{background:#f4bd43;color:#49370b}
+.view{display:none}.view.active{display:block}
+.formula{background:var(--sky);border-left:4px solid var(--blue);padding:13px 15px;border-radius:10px;font-size:18px;font-weight:800;margin:13px 0}
+input[type=text]{width:100%;max-width:390px;padding:12px;border:1px solid #b9c9dc;border-radius:10px;font-size:16px;margin:7px 0}
+.feedback{font-weight:700;margin:8px 0}.ok{color:var(--green)}.no{color:#b42318}
+.solution{display:none;background:#f7fafc;border:1px dashed #bdcddd;border-radius:12px;padding:14px;margin-top:12px}.solution.show{display:block}
+.solution li{margin:5px 0}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:520px){.panel{padding:16px}.stats{gap:6px}.stat strong{font-size:19px}}
+
+.ai-panel{border:1px solid #cfe0f1;background:linear-gradient(140deg,#f7fbff,#eef6ff)}
+.ai-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.ai-avatar{width:42px;height:42px;border-radius:13px;background:#dcecff;display:grid;place-items:center;font-size:23px}
+.chat-log{height:300px;overflow:auto;background:#f8fbff;border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.chat-msg{max-width:88%;padding:10px 12px;border-radius:13px;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-msg.bot{background:#e8f2ff;align-self:flex-start;border-bottom-left-radius:4px}
+.chat-msg.user{background:#dff4e9;align-self:flex-end;border-bottom-right-radius:4px}
+.chat-compose{display:flex;gap:8px;margin-top:10px}
+.chat-compose input{flex:1;min-width:0;margin:0}
+.chat-compose button{white-space:nowrap}
+.ai-note{font-size:12px;color:var(--muted);margin-top:8px}
+
+</style></head>
+<body>
+<header><div class="wrap hero">
+<div class="top"><div class="brand">🎮 MATH ADVENTURE</div><div class="pill">Kelas VIII SMP • Matematika</div></div>
+<h1>Misi Deret<br>Aritmetika</h1><p>Jadilah penjelajah matematika! Selesaikan empat tantangan, kumpulkan bintang, dan buktikan kemampuanmu.</p>
+</div></header>
+<main>
+<section id="home" class="view active">
+<div class="panel">
+<div class="stats"><div class="stat"><strong id="xp">0</strong><span>POIN DIDAPAT</span></div><div class="stat"><strong id="stars">0/4</strong><span>LEVEL SELESAI</span></div><div class="stat"><strong id="percent">0%</strong><span>PROGRES</span></div></div>
+<h2 style="margin-top:20px">Peta Petualangan 🗺️</h2><div class="progress"><div id="bar"></div></div>
+<p class="muted">Selesaikan tantangan secara berurutan. Setiap jawaban benar mendapatkan 6 poin.</p>
+<div class="levels" id="levelCards"></div>
+</div>
+<div class="panel"><h2>📚 Bekal sebelum bertualang</h2><p>Deret aritmetika adalah penjumlahan suku-suku dari barisan aritmetika. Selisih antarsuku yang tetap disebut beda (b).</p>
+<div class="formula">S<sub>n</sub> = n/2 × [2a + (n − 1)b]</div>
+<div class="muted"><b>a</b> = suku pertama &nbsp; • &nbsp; <b>b</b> = beda &nbsp; • &nbsp; <b>n</b> = banyak suku &nbsp; • &nbsp; <b>Sₙ</b> = jumlah n suku pertama</div>
+<p>Contoh: 12, 15, 18, 21, ... memiliki a = 12 dan b = 3.</p></div>
+</section>
+<div id="game" class="view">
+<div class="panel">
+<div class="top"><span class="pill" id="levelLabel">LEVEL 1</span><span class="muted" id="levelCount">Tantangan 1 dari 4</span></div>
+<h2 id="qtitle" style="margin-top:14px"></h2><p id="question"></p>
+<label for="answer"><b id="answerLabel">Masukkan jawaban:</b></label><br><input id="answer" type="text" placeholder="Ketik jawabanmu di sini">
+<div class="actions"><button onclick="checkAnswer()">Periksa jawaban</button><button class="alt" onclick="showSolution()">Lihat pembahasan</button></div>
+<div id="feedback" class="feedback" aria-live="polite"></div>
+<div id="solution" class="solution"></div>
+<div class="actions"><button class="alt" onclick="goHome()">← Kembali ke peta</button><button id="next" class="gold" onclick="nextLevel()" disabled>Level berikutnya →</button></div>
+</div></div>
+<section id="finish" class="view"><div class="panel" style="text-align:center">
+<div style="font-size:54px">🏆</div><h2>Petualangan Selesai!</h2><p>Kamu telah menyelesaikan seluruh tantangan Deret Aritmetika.</p>
+<div class="stats"><div class="stat"><strong id="finalScore">0/24</strong><span>POIN</span></div><div class="stat"><strong>4</strong><span>LEVEL</span></div><div class="stat"><strong>⭐</strong><span>PENJELAJAH</span></div></div>
+<p id="finalMessage"></p><button onclick="restart()">Main lagi</button><button class="alt" onclick="goHome()">Kembali ke peta</button>
+</div></section>
+
+<section class="panel ai-panel" id="ai-tutor">
+ <div class="ai-head">
+  <div class="ai-avatar">🤖</div>
+  <div><h2 style="margin:0">AI Tutor Matematika</h2><div class="muted">Teman belajar matematika kelas VIII</div></div>
+ </div>
+ <p class="muted">Bertanya tentang materi, rumus, contoh soal, atau langkah penyelesaian. AI akan membantu menjelaskan secara bertahap.</p>
+ <div class="chat-log" id="chatLog" aria-live="polite">
+  <div class="chat-msg bot">Halo! Aku AI Tutor Math Adventure. 😊 Kamu boleh bertanya tentang matematika kelas VIII. Contoh: “Bagaimana cara menyelesaikan persamaan linear dua variabel?”</div>
+ </div>
+ <form class="chat-compose" id="chatForm">
+  <input id="chatInput" type="text" maxlength="1200" placeholder="Tulis pertanyaan matematika..." autocomplete="off" required>
+  <button id="chatSend" type="submit">Kirim</button>
+ </form>
+ <div class="ai-note" id="chatStatus">AI memerlukan koneksi internet dan konfigurasi server sebelum dapat digunakan.</div>
+</section>
+
+</main><footer>Media Pembelajaran Matematika • Deret Aritmetika • Kelas VIII SMP</footer>
+<script>
+const data=[
+{title:"Memilih Susunan Kursi",emoji:"💺",desc:"Dalam sebuah aula sekolah, kursi disusun dalam beberapa baris. Baris pertama berisi 12 kursi, baris kedua 15 kursi, baris ketiga 18 kursi, dan seterusnya dengan pola yang sama. Aula hanya dapat menampung paling banyak 200 kursi. Panitia mempertimbangkan dua pilihan, yaitu menyusun 8 baris atau 9 baris. Susunan manakah yang sebaiknya dipilih agar jumlah kursi sebanyak mungkin tetapi tidak melebihi kapasitas aula? Jelaskan alasan matematis Anda.",label:"Ketik pilihanmu (8 atau 9 baris):",answers:["8","8 baris"],solution:"<ol><li>Pola kursi: 12, 15, 18, ... sehingga a = 12 dan b = 3.</li><li>Gunakan Sₙ = n/2 [2a + (n − 1)b].</li><li>S₈ = 8/2 [2(12) + (8 − 1)3].</li><li>S₈ = 4 [24 + 21] = 180 kursi.</li><li>S₉ = 9/2 [24 + 24] = 216 kursi.</li><li>Jadi pilih 8 baris karena 180 tidak melebihi kapasitas 200 kursi.</li></ol>",msg:"Tepat! Pilihan 8 baris menghasilkan 180 kursi, masih sesuai kapasitas."},
+{title:"Tabungan Mingguan",emoji:"💰",desc:"Nisa menabung untuk membeli perlengkapan sekolah. Pada minggu pertama, Nisa menabung sebesar Rp5.000. Setiap minggu berikutnya, jumlah uang yang ditabung bertambah Rp2.000 dari jumlah tabungan minggu sebelumnya. Nisa ingin mengetahui jumlah seluruh uang yang telah ditabung selama 10 minggu. Identifikasilah informasi yang diketahui, susun model matematika deret aritmetika yang sesuai, kemudian hitung jumlah tabungan Nisa selama 10 minggu.",label:"Ketik jumlah tabungan (rupiah):",answers:["140000","140.000","rp140000","rp 140.000"],solution:"<ol><li>Diketahui a = Rp5.000, b = Rp2.000, dan n = 10.</li><li>Tabungan membentuk deret aritmetika dengan beda tetap.</li><li>Gunakan Sₙ = n/2 [2a + (n − 1)b].</li><li>S₁₀ = 10/2 [2(5.000) + 9(2.000)].</li><li>S₁₀ = 5 [10.000 + 18.000] = Rp140.000.</li><li>Jadi, jumlah tabungan selama 10 minggu adalah Rp140.000.</li></ol>",msg:"Benar! Total tabungan Nisa selama 10 minggu adalah Rp140.000."},
+{title:"Pembuatan Hiasan Kelas",emoji:"🎨",desc:"Siswa kelas VIII membuat hiasan untuk dekorasi kelas. Pada hari pertama, mereka berhasil membuat 7 hiasan. Setiap hari berikutnya, jumlah hiasan yang dibuat bertambah 4 buah dari hari sebelumnya. Jika kegiatan tersebut berlangsung selama 12 hari, berapa jumlah seluruh hiasan yang berhasil dibuat? Tunjukkan langkah perhitungan Anda menggunakan rumus deret aritmetika.",label:"Ketik jumlah seluruh hiasan:",answers:["348","348 buah"],solution:"<ol><li>Diketahui a = 7, b = 4, dan n = 12.</li><li>Ditanyakan jumlah seluruh hiasan, yaitu S₁₂.</li><li>Gunakan Sₙ = n/2 [2a + (n − 1)b].</li><li>S₁₂ = 12/2 [2(7) + 11(4)].</li><li>S₁₂ = 6 [14 + 44] = 348.</li><li>Jadi, jumlah seluruh hiasan selama 12 hari adalah 348 buah.</li></ol>",msg:"Hebat! Selama 12 hari berhasil dibuat 348 hiasan."},
+{title:"Sumbangan Buku Perpustakaan",emoji:"📚",desc:"Perpustakaan sekolah menerima sumbangan buku selama 6 minggu. Pada minggu pertama diterima 10 buku, minggu kedua 14 buku, minggu ketiga 18 buku, dan seterusnya dengan pola yang sama. Seorang siswa menghitung jumlah buku selama 6 minggu dengan cara 6 × 10 = 60 buku. Siswa tersebut menyimpulkan bahwa perpustakaan menerima 60 buku. Apakah Anda setuju dengan kesimpulan tersebut? Periksa perhitungannya menggunakan konsep deret aritmetika dan jelaskan alasan Anda.",label:"Ketik jumlah buku sebenarnya:",answers:["120","120 buku"],solution:"<ol><li>Diketahui a = 10, b = 4, dan n = 6.</li><li>Ditanyakan jumlah buku selama 6 minggu, yaitu S₆.</li><li>Gunakan Sₙ = n/2 [2a + (n − 1)b].</li><li>S₆ = 6/2 [2(10) + 5(4)].</li><li>S₆ = 3 [20 + 20] = 120 buku.</li><li>Tidak setuju. Jumlah buku bertambah 4 setiap minggu, sehingga jumlah sebenarnya 120 buku, bukan 60.</li></ol>",msg:"Betul! Jumlah sebenarnya 120 buku, bukan 60 buku."}
+];
+let current=0,completed=[false,false,false,false],points=[0,0,0,0],attempted=[false,false,false,false];
+function norm(s){return s.toLowerCase().replace(/rp/g,"").replace(/baris|buku|buah/g,"").replace(/[.\s]/g,"").replace(/,/g,"").trim()}
+function render(){document.getElementById("levelCards").innerHTML=data.map((d,i)=>`<div class="level"><div class="emoji">${d.emoji}</div><h3>Level ${i+1}: ${d.title}</h3><p>${completed[i]?"Tantangan selesai!":i>0&&!completed[i-1]?"Selesaikan level sebelumnya dahulu.":"Siap untuk ditaklukkan!"}</p><button ${i>0&&!completed[i-1]?"disabled":""} onclick="openLevel(${i})">${completed[i]?"Ulangi level":"Mulai tantangan"}</button></div>`).join("");let n=completed.filter(Boolean).length;document.getElementById("xp").textContent=points.reduce((a,b)=>a+b,0);document.getElementById("stars").textContent=n+"/4";document.getElementById("percent").textContent=(n*25)+"%";document.getElementById("bar").style.width=(n*25)+"%"}
+function show(id){["home","game","finish"].forEach(x=>document.getElementById(x).classList.toggle("active",x===id))}
+function openLevel(i){current=i;let d=data[i];document.getElementById("levelLabel").textContent="LEVEL "+(i+1);document.getElementById("levelCount").textContent="Tantangan "+(i+1)+" dari 4";document.getElementById("qtitle").textContent=d.emoji+" "+d.title;document.getElementById("question").textContent=d.desc;document.getElementById("answerLabel").textContent=d.label;document.getElementById("answer").value="";document.getElementById("feedback").textContent="";document.getElementById("feedback").className="feedback";document.getElementById("solution").classList.remove("show");document.getElementById("solution").innerHTML="<b>Pembahasan:</b>"+d.solution;document.getElementById("next").disabled=!completed[i];document.getElementById("next").textContent=i===3?"Lihat hasil akhir →":"Level berikutnya →";show("game")}
+function checkAnswer(){let val=norm(document.getElementById("answer").value);let ok=data[current].answers.some(a=>norm(a)===val);let f=document.getElementById("feedback");if(ok){completed[current]=true;points[current]=6;attempted[current]=true;f.textContent=data[current].msg+" Kamu mendapat 6 poin!";f.className="feedback ok";document.getElementById("next").disabled=false;render()}else{f.textContent="Belum tepat. Coba lagi, perhatikan informasi yang diketahui dan rumusnya.";f.className="feedback no"}}
+function showSolution(){document.getElementById("solution").classList.add("show")}
+function goHome(){render();show("home")}
+function nextLevel(){if(current===3){document.getElementById("finalScore").textContent=points.reduce((a,b)=>a+b,0)+"/24";document.getElementById("finalMessage").textContent="Skor tantangan otomatis: "+points.reduce((a,b)=>a+b,0)+" dari 24 poin. Setiap level bernilai 6 poin.";show("finish")}else openLevel(current+1)}
+function restart(){completed=[false,false,false,false];points=[0,0,0,0];attempted=[false,false,false,false];render();show("home")}
+render();
+
+// ===== AI Tutor: mengirim pertanyaan ke backend aman =====
+// Setelah backend dipublikasikan, ganti URL di bawah dengan alamat Worker milikmu.
+const AI_API_URL = "ISI_URL_CLOUDFLARE_WORKER_DI_SINI";
+const chatHistory = [];
+const chatLog = document.getElementById("chatLog");
+const chatForm = document.getElementById("chatForm");
+const chatInput = document.getElementById("chatInput");
+const chatSend = document.getElementById("chatSend");
+const chatStatus = document.getElementById("chatStatus");
+
+function addChatMessage(text, role) {
+  const bubble = document.createElement("div");
+  bubble.className = "chat-msg " + role;
+  bubble.textContent = text;
+  chatLog.appendChild(bubble);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  return bubble;
+}
+
+chatForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const question = chatInput.value.trim();
+  if (!question) return;
+
+  if (AI_API_URL.includes("ISI_URL_")) {
+    chatStatus.textContent = "AI belum terhubung. Backend perlu dipublikasikan dan URL-nya dipasang di file index.html.";
+    return;
+  }
+
+  addChatMessage(question, "user");
+  chatInput.value = "";
+  chatInput.disabled = true;
+  chatSend.disabled = true;
+  chatStatus.textContent = "AI sedang menyusun penjelasan...";
+  const waiting = addChatMessage("Sedang berpikir…", "bot");
+
+  try {
+    const response = await fetch(AI_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: [...chatHistory, { role: "user", content: question }].slice(-10)
+      })
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Permintaan belum berhasil.");
+    const answer = data.answer || "Maaf, AI belum memberikan jawaban. Coba ulangi pertanyaanmu.";
+    waiting.textContent = answer;
+    chatHistory.push({ role: "user", content: question }, { role: "assistant", content: answer });
+    if (chatHistory.length > 10) chatHistory.splice(0, chatHistory.length - 10);
+    chatStatus.textContent = "Jawaban dari AI Tutor. Periksa kembali langkah hitung jika diperlukan.";
+  } catch (error) {
+    waiting.textContent = "Maaf, AI belum bisa dihubungi. Periksa koneksi dan pengaturan server, lalu coba lagi.";
+    chatStatus.textContent = error.message;
+  } finally {
+    chatInput.disabled = false;
+    chatSend.disabled = false;
+    chatInput.focus();
+  }
+});
+
+</script></body></html>
